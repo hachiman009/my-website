@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus — Design Without Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080a0f;
+      --bg2: #0d1117;
+      --surface: #111620;
+      --border: rgba(255,255,255,0.07);
+      --accent: #4fffb0;
+      --accent2: #a78bfa;
+      --text: #f0f4ff;
+      --muted: #7a8599;
+      --card-bg: rgba(255,255,255,0.03);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(8,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #000; border: none;
+      padding: 0.6rem 1.4rem; border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(79,255,176,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 10rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse, rgba(79,255,176,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -10%; right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(167,139,250,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(79,255,176,0.08);
+      border: 1px solid rgba(79,255,176,0.2);
+      color: var(--accent); border-radius: 100px;
+      padding: 0.35rem 1rem; font-size: 0.8rem; font-weight: 500;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .badge::before { content: '●'; font-size: 0.5rem; }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05; letter-spacing: -0.03em;
+      max-width: 900px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 span { 
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 1.15rem; max-width: 580px;
+      margin: 1.5rem auto 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: #000;
+      border: none; padding: 0.85rem 2rem; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(79,255,176,0.35); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); padding: 0.85rem 2rem; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 1rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.03); }
+
+    /* Dashboard mockup */
+    .hero-visual {
+      margin-top: 5rem; width: 100%; max-width: 900px;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px var(--border), inset 0 1px 0 rgba(255,255,255,0.05);
+      animation: fadeUp 0.8s 0.4s ease both;
+      position: relative;
+    }
+    .mock-bar {
+      background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mock-dot:nth-child(1) { background: #ff5f57; }
+    .mock-dot:nth-child(2) { background: #ffbd2e; }
+    .mock-dot:nth-child(3) { background: #28ca41; }
+    .mock-body { padding: 2rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+    .mock-card {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .mock-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .mock-val { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 700; margin: 0.3rem 0; }
+    .mock-delta { font-size: 0.75rem; color: var(--accent); }
+    .mock-chart { grid-column: 1/-1; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; height: 120px; display: flex; align-items: flex-end; gap: 6px; }
+    .mock-bar-item { flex: 1; border-radius: 4px 4px 0 0; transition: height 0.5s ease; }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      background: var(--bg); padding: 3rem 2rem; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--text), var(--muted));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+
+    /* ── FEATURES ── */
+    section { padding: 8rem 4rem; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 500; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em;
+      max-width: 550px; line-height: 1.15;
+    }
+    .section-sub { color: var(--muted); max-width: 480px; margin-top: 1rem; font-size: 1.05rem; }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem;
+    }
+    .feature-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feature-card:hover { border-color: rgba(79,255,176,0.2); transform: translateY(-4px); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(79,255,176,0.1); border: 1px solid rgba(79,255,176,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.25rem;
+    }
+    .feature-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .feature-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-bg { background: var(--bg2); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .testi-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+    }
+    .stars { color: #fbbf24; font-size: 0.85rem; margin-bottom: 1rem; }
+    .testi-text { color: var(--muted); font-size: 0.95rem; line-height: 1.7; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 0.85rem; color: #000;
+      flex-shrink: 0;
+    }
+    .testi-name { font-weight: 500; font-size: 0.9rem; }
+    .testi-role { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── PRICING ── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .pricing-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .pricing-card.featured {
+      border-color: rgba(79,255,176,0.3);
+      background: rgba(79,255,176,0.03);
+    }
+    .pricing-card.featured::before {
+      content: 'Most Popular';
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--accent); color: #000;
+      font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 100px;
+    }
+    .plan-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; color: var(--muted); }
+    .plan-price {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 3rem;
+      letter-spacing: -0.03em; margin: 0.75rem 0 0.25rem;
+    }
+    .plan-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .plan-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
+    .plan-features { list-style: none; margin-bottom: 2rem; }
+    .plan-features li {
+      padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.88rem; color: var(--muted);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 600; }
+    .plan-btn {
+      width: 100%; padding: 0.85rem; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      transition: all 0.2s; font-size: 0.95rem;
+    }
+    .plan-btn.featured-btn {
+      background: var(--accent); color: #000; border-color: var(--accent);
+    }
+    .plan-btn:hover { transform: translateY(-1px); }
+
+    /* ── CONTACT / CTA ── */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+    }
+    .cta-box {
+      max-width: 680px; margin: 0 auto;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(79,255,176,0.08) 0%, transparent 70%);
+    }
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; margin-bottom: 1rem;
+    }
+    .cta-box p { color: var(--muted); margin-bottom: 2.5rem; }
+
+    /* CONTACT FORM */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: rgba(79,255,176,0.4);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--bg2); }
+    .form-submit {
+      width: 100%; background: var(--accent); color: #000; border: none;
+      padding: 1rem; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .form-submit:hover { box-shadow: 0 0 30px rgba(79,255,176,0.35); transform: translateY(-1px); }
+    .form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .form-msg {
+      padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem; text-align: center;
+      display: none;
+    }
+    .form-msg.success { background: rgba(79,255,176,0.1); border: 1px solid rgba(79,255,176,0.3); color: var(--accent); display: block; }
+    .form-msg.error { background: rgba(255,80,80,0.1); border: 1px solid rgba(255,80,80,0.3); color: #ff6b6b; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .features-grid, .testimonials-grid, .pricing-grid, .stats { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .cta-box { padding: 3rem 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .mock-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Nexus</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#contact')">Get Started</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="badge">Now in Public Beta · 2,000+ Teams</div>
+  <h1>Build products that <span>customers love</span></h1>
+  <p class="hero-sub">Nexus is the all-in-one platform that helps modern teams ship faster, collaborate smarter, and grow without friction.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollTo('#contact')">Start Free Trial →</button>
+    <button class="btn-secondary">Watch Demo ▶</button>
+  </div>
+  <div class="hero-visual">
+    <div class="mock-bar">
+      <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+    </div>
+    <div class="mock-body">
+      <div class="mock-card">
+        <div class="mock-label">Revenue</div>
+        <div class="mock-val" style="color: var(--accent)">$84.2K</div>
+        <div class="mock-delta">↑ 23% this month</div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-label">Active Users</div>
+        <div class="mock-val">12,481</div>
+        <div class="mock-delta" style="color:var(--accent2)">↑ 8% this week</div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-label">Conversion</div>
+        <div class="mock-val">3.7%</div>
+        <div class="mock-delta">↑ 0.4% vs last</div>
+      </div>
+      <div class="mock-chart" id="mockChart"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num" data-target="2400">0</div><div class="stat-label">Teams worldwide</div></div>
+  <div class="stat"><div class="stat-num" data-target="99">0</div><div class="stat-label">% Uptime SLA</div></div>
+  <div class="stat"><div class="stat-num" data-target="48">0</div><div class="stat-label">Integrations</div></div>
+  <div class="stat"><div class="stat-num" data-target="4">0</div><div class="stat-label">Min avg setup</div></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">Features</div>
+  <h2 class="section-title">Everything your team needs in one place</h2>
+  <p class="section-sub">Purpose-built tools that eliminate the busywork and help you focus on what matters.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Lightning Fast</div>
+      <div class="feature-desc">Blazing performance with global CDN delivery. Pages load in under 200ms, keeping your users engaged.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Enterprise Security</div>
+      <div class="feature-desc">SOC 2 Type II certified with end-to-end encryption, SSO, and granular permission controls.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Real-Time Analytics</div>
+      <div class="feature-desc">Live dashboards with custom metrics, cohort analysis, and one-click reports for stakeholders.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🤝</div>
+      <div class="feature-title">Team Collaboration</div>
+      <div class="feature-desc">Comment threads, @mentions, shared workspaces and version history keep everyone aligned.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔌</div>
+      <div class="feature-title">48+ Integrations</div>
+      <div class="feature-desc">Connect with Slack, Notion, Jira, GitHub, Stripe, and dozens more via native or Zapier sync.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI Automation</div>
+      <div class="feature-desc">Smart workflows that learn from your data. Automate repetitive tasks and surface actionable insights.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials-bg">
+  <div class="section-tag">Testimonials</div>
+  <h2 class="section-title">Trusted by teams that move fast</h2>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Nexus cut our sprint planning from 4 hours to 45 minutes. The analytics alone were worth switching."</p>
+      <div class="testi-author">
+        <div class="avatar">AR</div>
+        <div><div class="testi-name">Arjun Rao</div><div class="testi-role">CTO, Flowstate</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Finally a product that feels designed by people who actually ship software. The UX is immaculate."</p>
+      <div class="testi-author">
+        <div class="avatar" style="background: linear-gradient(135deg,#a78bfa,#7c3aed)">SL</div>
+        <div><div class="testi-name">Sophie Larson</div><div class="testi-role">Head of Product, Vercel</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"We replaced 4 different tools with Nexus. Our team is happier and our costs dropped by 60%."</p>
+      <div class="testi-author">
+        <div class="avatar" style="background: linear-gradient(135deg,#f59e0b,#ef4444)">MK</div>
+        <div><div class="testi-name">Marcus Kim</div><div class="testi-role">CEO, Buildbase</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-title">Simple, transparent pricing</h2>
+  <p class="section-sub">No hidden fees. Upgrade or cancel anytime.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$0<span>/mo</span></div>
+      <div class="plan-desc">Great for indie makers and small projects.</div>
+      <ul class="plan-features">
+        <li>Up to 3 team members</li>
+        <li>5 projects</li>
+        <li>Basic analytics</li>
+        <li>Community support</li>
+      </ul>
+      <button class="plan-btn" onclick="scrollTo('#contact')">Start Free</button>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$49<span>/mo</span></div>
+      <div class="plan-desc">Everything growing teams need to scale.</div>
+      <ul class="plan-features">
+        <li>Unlimited members</li>
+        <li>Unlimited projects</li>
+        <li>Advanced analytics</li>
+        <li>AI automation</li>
+        <li>Priority support</li>
+        <li>All integrations</li>
+      </ul>
+      <button class="plan-btn featured-btn" onclick="scrollTo('#contact')">Start Trial</button>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price">Custom</div>
+      <div class="plan-desc">Tailored solutions for large organizations.</div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>SSO & SCIM</li>
+        <li>Custom SLA</li>
+        <li>Dedicated manager</li>
+        <li>On-premise option</li>
+      </ul>
+      <button class="plan-btn" onclick="scrollTo('#contact')">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-box">
+    <h2>Ready to get started?</h2>
+    <p>Tell us a bit about yourself and we'll be in touch within 24 hours.</p>
+    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First name</label>
+          <input type="text" name="firstName" placeholder="Priya" required />
+        </div>
+        <div class="form-group">
+          <label>Last name</label>
+          <input type="text" name="lastName" placeholder="Sharma" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Work email</label>
+        <input type="email" name="email" placeholder="priya@company.com" required />
+      </div>
+      <div class="form-group">
+        <label>Company</label>
+        <input type="text" name="company" placeholder="Acme Corp" />
+      </div>
+      <div class="form-group">
+        <label>Plan interest</label>
+        <select name="plan">
+          <option value="">Select a plan...</option>
+          <option>Starter (Free)</option>
+          <option>Pro ($49/mo)</option>
+          <option>Enterprise (Custom)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea name="message" placeholder="Tell us about your use case..."></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submitBtn">Send Message →</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Nexus</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Docs</a>
+    <a href="#">Status</a>
+  </div>
+  <div>© 2025 Nexus, Inc. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── Scroll helper
+  function scrollTo(selector) {
+    document.querySelector(selector).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Mock chart bars
+  const chart = document.getElementById('mockChart');
+  const heights = [40, 60, 35, 75, 55, 90, 65, 80, 45, 95, 70, 88];
+  heights.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'mock-bar-item';
+    const isAccent = i === heights.indexOf(Math.max(...heights));
+    bar.style.cssText = `height:${h}%; background:${isAccent ? '#4fffb0' : 'rgba(255,255,255,0.07)'}; border-radius:4px 4px 0 0;`;
+    chart.appendChild(bar);
+  });
+
+  // ── Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Counter animation
+  const counters = document.querySelectorAll('.stat-num');
+  const cObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target, target = +el.dataset.target;
+        let cur = 0, step = target / 60;
+        const timer = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.textContent = target < 10 ? cur.toFixed(1) : Math.floor(cur).toLocaleString();
+          if (cur >= target) clearInterval(timer);
+        }, 20);
+        cObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => cObserver.observe(el));
+
+  // ── BACKEND: Form submission (simulated REST API)
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('formMsg');
+    msg.className = 'form-msg'; msg.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Sending...';
+
+    const data = Object.fromEntries(new FormData(form));
+
+    try {
+      // Simulated backend API call (replace with real endpoint)
+      const result = await submitToBackend(data);
+      if (result.ok) {
+        msg.textContent = '✓ Message received! We\'ll reach out within 24 hours.';
+        msg.className = 'form-msg success';
+        form.reset();
+        // Store lead in localStorage
+        const leads = JSON.parse(localStorage.getItem('nexus_leads') || '[]');
+        leads.push({ ...data, timestamp: new Date().toISOString() });
+        localStorage.setItem('nexus_leads', JSON.stringify(leads));
+      }
+    } catch (err) {
+      msg.textContent = '✗ Something went wrong. Please try again or email us directly.';
+      msg.className = 'form-msg error';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send Message →';
+    }
+  }
+
+  // ── BACKEND SIMULATION (swap this for your real API)
+  async function submitToBackend(data) {
+    // Simulate network delay
+    await new Promise(r => setTimeout(r, 1200));
+    // Validate required fields
+    if (!data.firstName || !data.email) throw new Error('Missing fields');
+    console.log('📬 Lead captured:', data); // In production: POST to your API
+    return { ok: true, id: 'lead_' + Date.now() };
+  }
+</script>
+
+</body>
+</html>
